@@ -53,9 +53,9 @@ jobs:
         run: |
           nix run --inputs-from . nixpkgs#shellcheck -- \
             bootstrap.sh scripts/*.sh modules/firefox/arkenfox.sh
-          # writeShellApplication adds a bash shebang to these
+          # writeShellApplication adds a bash shebang to this one
           nix run --inputs-from . nixpkgs#shellcheck -- -s bash \
-            modules/op/op modules/git/gitignore
+            modules/git/gitignore
       - name: Check Nix formatting
         run: nix fmt -- --ci
       - name: Evaluate the configurations

@@ -86,7 +86,6 @@ this repo. Copy each template, never link it, and fill it in:
 | Template                    | Copy to                            |
 | --------------------------- | ---------------------------------- |
 | `templates/.gitconfig.user` | `~/.gitconfig.user`                |
-| `templates/op-services`     | `~/.config/op-services`            |
 | `templates/extra.fish`      | `~/.config/fish/conf.d/extra.fish` |
 
 ## Manual steps
