@@ -36,7 +36,19 @@ function fish_prompt
 		set dir "~"(string sub -s (math (string length -- $HOME) + 1) -- $PWD)
 	end
 	set -a left (set_color --bold cyan)$dir$normal
-	set -a left (fish_git_prompt ' git:%s')
+	## git status runs filters that a repo's own .git/config defines, so it runs
+	## only under ~/dev; elsewhere, settings from the environment override the
+	## repo's bash.* settings, which could turn the status back on
+	if string match -q -- "$HOME/dev/*" $PWD
+		set -a left (fish_git_prompt ' git:%s')
+	else
+		set -a left (GIT_CONFIG_COUNT=3 \
+			GIT_CONFIG_KEY_0=bash.showDirtyState GIT_CONFIG_VALUE_0=false \
+			GIT_CONFIG_KEY_1=bash.showUntrackedFiles GIT_CONFIG_VALUE_1=false \
+			GIT_CONFIG_KEY_2=bash.showInformativeStatus GIT_CONFIG_VALUE_2=false \
+			__fish_git_prompt_showdirtystate=0 __fish_git_prompt_showuntrackedfiles=0 \
+			fish_git_prompt ' git:%s')
+	end
 
 	set -l line1 (string join '' $left)
 
