@@ -8,6 +8,7 @@
       home.sessionVariables.GIT_MERGE_AUTOEDIT = "no";
 
       home.packages = [
+        pkgs.delta
         (pkgs.writeShellApplication {
           name = "gitignore";
           runtimeInputs = [ pkgs.curl ];

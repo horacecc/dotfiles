@@ -19,6 +19,7 @@
 
 [core]
 	editor = vim
+	pager = delta
 	# Safer git rebase on macOS: http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/
 	trustctime = false
 	# Non-ASCII file names aren't shown as untracked: http://michael-kuehnel.de/git/2014/11/21/git-mac-osx-and-german-umlaute.html
@@ -33,6 +34,7 @@
 	cl = clone
 	cm = checkout main
 	d = diff
+	ds = -c delta.side-by-side=true diff
 	i = init
 	l = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %C(bold blue)%ae%Creset' --abbrev-commit 
 	ll = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an, %ae>%Creset' --abbrev-commit
@@ -82,3 +84,21 @@
 
 [include]
 	path = ~/.gitconfig.user
+
+[interactive]
+	# Show git add -p through delta too
+	diffFilter = delta --color-only
+
+[delta]
+	# Jump between files with n and N
+	navigate = true
+	line-numbers = true
+	syntax-theme = Nord
+
+[diff]
+	# Color moved lines differently from added and removed ones
+	colorMoved = default
+
+[merge]
+	# Show the common ancestor in conflicts, without the lines both sides share
+	conflictStyle = zdiff3
