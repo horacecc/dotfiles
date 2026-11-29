@@ -138,19 +138,44 @@ pkgutil --expand-full "$tmp/Homebrew.pkg" "$tmp/brew"
 payload=$tmp/brew/Homebrew.pkg/Payload
 scripts=$tmp/brew/Homebrew.pkg/Scripts
 
+# Since 7.0.17 the package installs the repository to a staging directory that
+# postinstall moves to /opt/homebrew, and adds /opt/homebrew/bin to PATH
+repo=$payload/private/var/db/sh.brew.homebrew
+if [ -d "$repo/.git" ]; then
+	staged=true
+	outside=$(cd "$payload" &&
+		find . -path ./private/var/db/sh.brew.homebrew -prune -o -print | LC_ALL=C sort | tr '\n' ' ')
+	[ "$outside" = ". ./private ./private/etc ./private/etc/paths.d ./private/etc/paths.d/homebrew ./private/var ./private/var/db " ] ||
+		fail "Homebrew.pkg installs more than the repository and its PATH entry: $outside"
+	printf '/opt/homebrew/bin\n' | cmp -s - "$payload/private/etc/paths.d/homebrew" ||
+		fail "Homebrew.pkg adds something other than /opt/homebrew/bin to PATH"
+	[ "$(cd "$scripts" && find . -mindepth 1 | LC_ALL=C sort | tr '\n' ' ')" = \
+		"./macos_user.sh ./paths ./postinstall ./preinstall " ] ||
+		fail "Homebrew.pkg has other install scripts than the ones checked below"
+else
+	staged=false
+	repo=$payload
+fi
+
 # For an annotated tag the peeled ^{} line comes last
 tag_commit=$(
 	git ls-remote "$BREW_REPO" "refs/tags/$brew_version" "refs/tags/$brew_version^{}" |
 		tail -n 1 |
 		cut -f1
 )
-[ "$(git -C "$payload" rev-parse HEAD)" = "$tag_commit" ] ||
+[ "$(git -C "$repo" rev-parse HEAD)" = "$tag_commit" ] ||
 	fail "Homebrew.pkg isn't the $brew_version tag"
-git -C "$payload" fsck --no-dangling --no-progress
+git -C "$repo" fsck --no-dangling --no-progress
+
+# postinstall reads the repository's files and their modes from this list
+if [ "$staged" = true ]; then
+	git -C "$repo" ls-tree -rtz --format='%(objectmode) %(path)' HEAD | cmp -s - "$scripts/paths" ||
+		fail "the paths list differs from the files of the $brew_version tag"
+fi
 
 # The release workflow filters the test fixtures out of the package
 # because they hold unsigned binaries
-if git -C "$payload" status --porcelain --untracked-files=no |
+if git -C "$repo" status --porcelain --untracked-files=no |
 	grep -v '^ D Library/Homebrew/test/support/fixtures/'; then
 	fail "Homebrew.pkg changes files of the $brew_version tag"
 fi
@@ -159,7 +184,7 @@ for pair in \
 	preinstall:package/scripts/preinstall \
 	postinstall:package/scripts/postinstall \
 	macos_user.sh:Library/Homebrew/utils/macos_user.sh; do
-	git -C "$payload" show "HEAD:${pair#*:}" | diff - "$scripts/${pair%%:*}" >/dev/null ||
+	git -C "$repo" show "HEAD:${pair#*:}" | diff - "$scripts/${pair%%:*}" >/dev/null ||
 		fail "the ${pair%%:*} script differs from ${pair#*:}"
 done
 echo "Homebrew.pkg: the code and install scripts match the $brew_version tag"
