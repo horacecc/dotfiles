@@ -7,8 +7,6 @@
         pkgs.age
         pkgs.exiftool
         pkgs.rclone
-        # Not in the stable nixpkgs yet
-        pkgs.unstable.hunk
       ];
     }
   ];

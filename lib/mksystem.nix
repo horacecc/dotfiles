@@ -1,4 +1,4 @@
-{ inputs, overlays }:
+{ inputs }:
 
 name:
 {
@@ -27,7 +27,6 @@ systemFunc {
 
   modules = [
     { nixpkgs.hostPlatform = system; }
-    { nixpkgs.overlays = overlays; }
 
     ../machines/${name}.nix
 
