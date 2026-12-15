@@ -17,10 +17,22 @@
 
     # Vim-style halves: Ctrl+Cmd+H/J/K/L
     # modifierFlags 1310720 = Control (262144) + Command (1048576)
-    leftHalf = { keyCode = 4; modifierFlags = 1310720; };    # H
-    bottomHalf = { keyCode = 38; modifierFlags = 1310720; }; # J
-    topHalf = { keyCode = 40; modifierFlags = 1310720; };    # K
-    rightHalf = { keyCode = 37; modifierFlags = 1310720; };  # L
+    leftHalf = {
+      keyCode = 4;
+      modifierFlags = 1310720;
+    }; # H
+    bottomHalf = {
+      keyCode = 38;
+      modifierFlags = 1310720;
+    }; # J
+    topHalf = {
+      keyCode = 40;
+      modifierFlags = 1310720;
+    }; # K
+    rightHalf = {
+      keyCode = 37;
+      modifierFlags = 1310720;
+    }; # L
 
     # Only the four halves above are used. Cleared shortcuts must be
     # an empty dict; a missing key falls back to Rectangle's default binding.
