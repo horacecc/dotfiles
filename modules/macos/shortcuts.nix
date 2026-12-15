@@ -98,9 +98,9 @@
           value = {
             type = "standard";
             parameters = [
-              65535
-              48
-              524288
+              96
+              50
+              1048576
             ];
           };
         };
