@@ -10,6 +10,7 @@
     ../modules/gnupg
     ../modules/hushlogin
     ../modules/macos
+    ../modules/rectangle
     ../modules/terminal
     ../modules/tmux
     ../modules/xdg
@@ -28,6 +29,7 @@
     "proton-drive"
     "proton-mail"
     "proton-pass"
+    "rectangle"
     "thunderbird"
     "utm"
     "yubico-authenticator"
