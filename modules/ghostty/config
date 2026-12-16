@@ -53,6 +53,9 @@ link-url = true
 
 scrollback-limit = 100000000
 
+# Updates come from Homebrew on make nix-switch, like Rectangle
+auto-update = off
+
 # An empty keybind = clears every binding, defaults included
 
 keybind = cmd+n=new_window
