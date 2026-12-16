@@ -18,21 +18,27 @@
     # Vim-style halves: Ctrl+Cmd+H/J/K/L
     # modifierFlags 1310720 = Control (262144) + Command (1048576)
     leftHalf = {
-      keyCode = 4;
+      keyCode = 4; # H
       modifierFlags = 1310720;
-    }; # H
+    };
     bottomHalf = {
-      keyCode = 38;
+      keyCode = 38; # J
       modifierFlags = 1310720;
-    }; # J
+    };
     topHalf = {
-      keyCode = 40;
+      keyCode = 40; # K
       modifierFlags = 1310720;
-    }; # K
+    };
     rightHalf = {
-      keyCode = 37;
+      keyCode = 37; # L
       modifierFlags = 1310720;
-    }; # L
+    };
+
+    # Maximize: Option+2; modifierFlags 524288 = Option
+    maximize = {
+      keyCode = 19; # 2
+      modifierFlags = 524288;
+    };
 
     # Only the four halves above are used. Cleared shortcuts must be
     # an empty dict; a missing key falls back to Rectangle's default binding.
@@ -46,7 +52,6 @@
     larger = { };
     lastThird = { };
     lastTwoThirds = { };
-    maximize = { };
     maximizeHeight = { };
     moveUp = { };
     nextDisplay = { };
