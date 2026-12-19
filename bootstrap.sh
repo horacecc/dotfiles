@@ -8,10 +8,10 @@ if [ "$(uname -s)-$(uname -m)" != Darwin-arm64 ]; then
 fi
 
 # Checked with make installers-check; update each version together with its hash
-NIX_VERSION=2.34.9
-NIX_INSTALL_SHA256=a03ce2e9eaf4ea1560260b9a93e311dbaf589d28fb5c9318f8d9e768ee6339d8
-BREW_VERSION=7.0.18
-BREW_SHA256=ec946db1fb251f0e83ffca449c7f53857f080fb329a145d4224316ff975e2e65
+NIX_VERSION=2.35.6
+NIX_INSTALL_SHA256=6f7bf206efb54cd4941fb274930dbc74fdfc16fcb06757ef261c8d7d69cfd60e
+BREW_VERSION=7.0.21
+BREW_SHA256=e202a560faad3b2e81c734789dccdfd7bd60f511eff15861d9e9c4464cce773b
 BREW_TEAM_ID=927JGANW46
 
 tmp=$(mktemp -d)
