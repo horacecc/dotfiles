@@ -10,8 +10,8 @@ fi
 # Checked with make installers-check; update each version together with its hash
 NIX_VERSION=2.35.6
 NIX_INSTALL_SHA256=6f7bf206efb54cd4941fb274930dbc74fdfc16fcb06757ef261c8d7d69cfd60e
-BREW_VERSION=7.0.21
-BREW_SHA256=e202a560faad3b2e81c734789dccdfd7bd60f511eff15861d9e9c4464cce773b
+BREW_VERSION=7.0.25
+BREW_SHA256=a72222abac4d88e481b2e76cecf946424969d68c81afeb4369225f1327f2fb54
 BREW_TEAM_ID=927JGANW46
 
 tmp=$(mktemp -d)
